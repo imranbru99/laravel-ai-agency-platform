@@ -86,38 +86,38 @@
     {{-- Top Navbar --}}
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-base font-bold tracking-tight text-slate-900 dark:text-white">
                 @if($logoLight)
                     <img src="{{ asset('storage/' . $logoLight) }}" alt="{{ $brandName }}" class="h-8 w-auto dark:hidden">
                     <img src="{{ asset('storage/' . ($logoDark ?: $logoLight)) }}" alt="{{ $brandName }}" class="hidden h-8 w-auto dark:block">
                 @else
-                    <span class="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-extrabold text-white shadow-xs" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold text-white shadow-xs" style="background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));">
                         AI
                     </span>
                     <span>{{ $brandName }}</span>
                 @endif
             </a>
 
-            <nav aria-label="Primary Navigation" class="hidden items-center gap-1 lg:flex">
+            <nav aria-label="Primary Navigation" class="hidden items-center gap-0.5 whitespace-nowrap lg:flex">
                 @if(module_enabled('services'))
-                    <a href="{{ route('services.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.services') }}</a>
+                    <a href="{{ route('services.index') }}" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.services') }}</a>
                 @endif
                 @if(module_enabled('industries'))
-                    <a href="{{ route('industries.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.industries') }}</a>
+                    <a href="{{ route('industries.index') }}" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.industries') }}</a>
                 @endif
                 @if(module_enabled('solutions'))
-                    <a href="{{ route('solutions.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.solutions') }}</a>
+                    <a href="{{ route('solutions.index') }}" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.solutions') }}</a>
                 @endif
                 @if(module_enabled('case_studies'))
-                    <a href="{{ route('case-studies.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.case_studies') }}</a>
+                    <a href="{{ route('case-studies.index') }}" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.case_studies') }}</a>
                 @endif
                 @if(module_enabled('pricing'))
-                    <a href="{{ route('pricing.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.pricing') }}</a>
+                    <a href="{{ route('pricing.index') }}" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.pricing') }}</a>
                 @endif
 
                 @if(module_enabled('assessment') || module_enabled('calculators') || module_enabled('ai_demos'))
                     <div class="relative" @click.outside="toolsOpen = false">
-                        <button type="button" @click="toolsOpen = !toolsOpen" :aria-expanded="toolsOpen" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+                        <button type="button" @click="toolsOpen = !toolsOpen" :aria-expanded="toolsOpen" class="inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
                             {{ __('site.nav.tools') }}
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </button>
@@ -136,11 +136,11 @@
                 @endif
 
                 @if(module_enabled('blog'))
-                    <a href="{{ route('blog.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.blog') }}</a>
+                    <a href="{{ route('blog.index') }}" class="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800">{{ __('site.nav.blog') }}</a>
                 @endif
             </nav>
 
-            <div class="flex items-center gap-2">
+            <div class="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                 <a href="{{ route('search.index') }}" aria-label="{{ __('site.nav.search') }}" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
                 </a>

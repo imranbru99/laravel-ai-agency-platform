@@ -1,30 +1,22 @@
-import Alpine from 'alpinejs';
+const registerThemeStore = (AlpineInstance) => {
+    if (!AlpineInstance || AlpineInstance.store('theme')) {
+        return;
+    }
 
-if (!window.Alpine) {
-    window.Alpine = Alpine;
-
-    Alpine.store('theme', {
-        dark: false,
-        init() {
-            const saved = localStorage.getItem('site_theme');
-            if (saved === 'dark') {
-                this.dark = true;
-            } else if (saved === 'light') {
-                this.dark = false;
-            } else {
-                this.dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            }
-            this.apply();
-        },
+    AlpineInstance.store('theme', {
+        dark: document.documentElement.classList.contains('dark'),
         toggle() {
             this.dark = !this.dark;
             localStorage.setItem('site_theme', this.dark ? 'dark' : 'light');
-            this.apply();
-        },
-        apply() {
             document.documentElement.classList.toggle('dark', this.dark);
         },
     });
+};
 
-    Alpine.start();
+document.addEventListener('alpine:init', () => {
+    registerThemeStore(window.Alpine);
+});
+
+if (window.Alpine) {
+    registerThemeStore(window.Alpine);
 }

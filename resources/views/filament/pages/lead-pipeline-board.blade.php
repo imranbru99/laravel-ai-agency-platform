@@ -1,45 +1,69 @@
 <x-filament-panels::page>
-    <div class="grid gap-4 overflow-x-auto pb-4 lg:grid-cols-3 xl:grid-cols-6">
+    <style>
+        .crm-board { display: grid; grid-template-columns: repeat(6, minmax(220px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 12px; }
+        .crm-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; min-height: 420px; }
+        .dark .crm-col { background: #18181b; border-color: #27272a; }
+        .crm-col-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; }
+        .dark .crm-col-head { border-color: #27272a; }
+        .crm-col-title { font-size: 13px; font-weight: 700; color: #0f172a; }
+        .dark .crm-col-title { color: #f8fafc; }
+        .crm-col-val { font-size: 11px; color: #64748b; margin-top: 2px; }
+        .crm-count { background: #e2e8f0; color: #0f172a; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+        .dark .crm-count { background: #27272a; color: #e4e4e7; }
+        .crm-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+        .dark .crm-card { background: #09090b; border-color: #27272a; }
+        .crm-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+        .crm-name { font-size: 13px; font-weight: 600; color: #0f172a; line-height: 1.3; }
+        .dark .crm-name { color: #f8fafc; }
+        .crm-score { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+        .crm-score-high { background: #d1fae5; color: #065f46; }
+        .crm-score-mid { background: #fef3c7; color: #92400e; }
+        .crm-meta { font-size: 11px; color: #64748b; margin-top: 4px; }
+        .crm-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9; }
+        .dark .crm-actions { border-color: #27272a; }
+        .crm-btn { font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer; }
+        .crm-btn:hover { background: #e2e8f0; }
+        .dark .crm-btn { background: #18181b; border-color: #3f3f46; color: #d4d4d8; }
+        .crm-empty { text-align: center; padding: 28px 8px; font-size: 12px; color: #94a3b8; }
+    </style>
+
+    <div class="crm-board">
         @foreach($this->stages as $stageKey => $stageLabel)
             @php
                 $stageLeads = $this->leadsByStage[$stageKey] ?? collect();
                 $stageValue = $stageLeads->sum('estimated_value');
             @endphp
-            <div class="flex min-w-[240px] flex-col rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-900/70">
-                <div class="mb-3 flex items-center justify-between border-b border-gray-200 pb-2 dark:border-gray-800">
+            <div class="crm-col">
+                <div class="crm-col-head">
                     <div>
-                        <h3 class="text-sm font-bold text-gray-900 dark:text-white">{{ $stageLabel }}</h3>
-                        <p class="text-xs text-gray-500">{{ money_site($stageValue) }}</p>
+                        <div class="crm-col-title">{{ $stageLabel }}</div>
+                        <div class="crm-col-val">{{ money_site($stageValue) }}</div>
                     </div>
-                    <span class="rounded-full bg-gray-200 px-2 py-0.5 text-xs font-bold text-gray-800 dark:bg-gray-800 dark:text-gray-200">{{ $stageLeads->count() }}</span>
+                    <span class="crm-count">{{ $stageLeads->count() }}</span>
                 </div>
 
-                <div class="space-y-3">
+                <div>
                     @forelse($stageLeads as $lead)
-                        <div class="rounded-lg border border-gray-200 bg-white p-3 shadow-2xs dark:border-gray-800 dark:bg-gray-950">
-                            <div class="flex items-start justify-between gap-2">
-                                <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $lead->name }}</p>
+                        <div class="crm-card">
+                            <div class="crm-card-top">
+                                <div class="crm-name">{{ $lead->name }}</div>
                                 @if($lead->ai_score !== null)
-                                    <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold {{ $lead->ai_score >= 75 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                                    <span class="crm-score {{ $lead->ai_score >= 75 ? 'crm-score-high' : 'crm-score-mid' }}">
                                         AI {{ $lead->ai_score }}
                                     </span>
                                 @endif
                             </div>
                             @if($lead->company)
-                                <p class="text-xs text-gray-500">{{ $lead->company }}</p>
+                                <div class="crm-meta">{{ $lead->company }}</div>
                             @endif
-                            <p class="mt-1 text-xs text-gray-600 dark:text-gray-400">
-                                {{ $lead->source }}
+                            <div class="crm-meta">
+                                {{ str_replace('_', ' ', $lead->source) }}
                                 @if($lead->estimated_value) &middot; <strong>{{ money_site($lead->estimated_value) }}</strong> @endif
-                            </p>
-                            <div class="mt-2.5 flex flex-wrap gap-1">
+                            </div>
+                            <div class="crm-actions">
                                 @foreach($this->stages as $targetKey => $targetLabel)
                                     @if($targetKey !== $stageKey)
-                                        <button
-                                            type="button"
-                                            wire:click="moveStage({{ $lead->id }}, '{{ $targetKey }}')"
-                                            class="rounded border border-gray-200 px-1.5 py-0.5 text-[10px] font-medium text-gray-600 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
-                                        >
+                                        <button type="button" wire:click="moveStage({{ $lead->id }}, '{{ $targetKey }}')" class="crm-btn">
                                             &rarr; {{ $targetLabel }}
                                         </button>
                                     @endif
@@ -47,7 +71,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="py-6 text-center text-xs text-gray-400">No leads</p>
+                        <div class="crm-empty">No leads in stage</div>
                     @endforelse
                 </div>
             </div>
