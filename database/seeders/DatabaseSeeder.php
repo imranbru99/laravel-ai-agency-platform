@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             SettingsAndModulesSeeder::class,
             ServiceCatalogSeeder::class,
             IndustriesAndCmsSeeder::class,
+            ConsultationSlotsSeeder::class,
         ]);
     }
 }

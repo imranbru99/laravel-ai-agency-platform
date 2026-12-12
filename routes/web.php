@@ -2,11 +2,14 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\PublicSite\AssessmentController;
 use App\Http\Controllers\PublicSite\BlogController;
+use App\Http\Controllers\PublicSite\BookingController;
 use App\Http\Controllers\PublicSite\CatalogController;
 use App\Http\Controllers\PublicSite\CompanyController;
 use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\IndustryController;
+use App\Http\Controllers\PublicSite\QuoteController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
 use Illuminate\Support\Facades\Route;
@@ -72,10 +75,31 @@ Route::middleware('module:careers')->group(function () {
     Route::post('/careers/{slug}/apply', [CompanyController::class, 'applyCareer'])->middleware('throttle:public-forms')->name('careers.apply');
 });
 
-// Interactive Tools & Portal placeholders (implemented in Phases 4, 5 & 6)
-Route::get('/assessment', fn () => redirect()->route('home'))->middleware('module:assessment')->name('assessment.index');
-Route::get('/calculators', fn () => redirect()->route('home'))->middleware('module:calculators')->name('calculators.index');
+// AI Readiness Assessment (Quiz + Score + PDF Report + Lead Capture)
+Route::middleware('module:assessment')->group(function () {
+    Route::get('/assessment', [AssessmentController::class, 'index'])->name('assessment.index');
+    Route::post('/assessment', [AssessmentController::class, 'submit'])->middleware('throttle:public-forms')->name('assessment.submit');
+    Route::get('/assessment/result/{token}', [AssessmentController::class, 'result'])->name('assessment.result');
+    Route::get('/assessment/report/{token}/pdf', [AssessmentController::class, 'downloadPdf'])->name('assessment.pdf');
+});
+
+// ROI Calculator & Project Cost Estimator
+Route::view('/calculators', 'public.calculators.index')->middleware('module:calculators')->name('calculators.index');
+
+// Consultation Bookings
+Route::middleware('module:bookings')->group(function () {
+    Route::get('/book-consultation', [BookingController::class, 'index'])->name('bookings.index');
+    Route::post('/book-consultation', [BookingController::class, 'store'])->middleware('throttle:public-forms')->name('bookings.store');
+    Route::get('/book-consultation/confirmed/{token}', [BookingController::class, 'confirmed'])->name('bookings.confirmed');
+});
+
+// Multi-step Request a Quote
+Route::middleware('module:quotes')->group(function () {
+    Route::get('/request-quote', [QuoteController::class, 'index'])->name('quotes.index');
+    Route::post('/request-quote', [QuoteController::class, 'store'])->middleware('throttle:public-forms')->name('quotes.store');
+    Route::get('/request-quote/submitted/{referenceCode}', [QuoteController::class, 'submitted'])->name('quotes.submitted');
+});
+
+// Phase 5 & 6 placeholders
 Route::get('/ai-demos', fn () => redirect()->route('home'))->middleware('module:ai_demos')->name('demos.index');
-Route::get('/book-consultation', fn () => redirect()->route('home'))->middleware('module:bookings')->name('bookings.index');
-Route::get('/request-quote', fn () => redirect()->route('home'))->middleware('module:quotes')->name('quotes.index');
 Route::get('/portal', fn () => redirect()->route('login'))->middleware(['auth', 'module:client_portal'])->name('portal.dashboard');

@@ -6,7 +6,7 @@ Use this file to track phase completion and resume seamlessly.
 - [x] **Phase 1: Plan, Folder Structure & Database Schema** (`docs/ARCHITECTURE.md`, Laravel 13 scaffold)
 - [x] **Phase 2: Foundation — Auth, Roles, Permissions, Settings, Modules, Theme, Bilingual i18n**
 - [x] **Phase 3: CMS & Public Pages — Services (11 categories / 49 services), Industries (10), Solutions, Case Studies, Pricing, Blog, Careers, Legal, Search**
-- [ ] **Phase 4: Leads, CRM Pipeline Board, Consultation Bookings, Multi-step Quotes, Proposals (PDF), Contracts**
+- [x] **Phase 4: Leads, CRM Pipeline Board, Consultation Bookings, Multi-step Quotes, Proposals (PDF), Contracts**
 - [ ] **Phase 5: AI Features — Unified OpenAI/Gemini Provider, Prompt Injection Guard, Daily Spend Cap, Live Demos (Chatbot/OCR/Summary), AI Lead Scoring & Human-Approved Email Drafts**
 - [ ] **Phase 6: Client Portal, Projects, Milestones, Tasks, Time Tracking, Private Signed Files, Billing (Manual/Stripe/SSLCommerz), Expenses, Support Tickets with SLA**
 - [ ] **Phase 7: SEO (Sitemap, Robots, llms.txt, Schema.org, Redirects), Security Hardening, CI Pipeline, Pest Tests, `composer audit`**
