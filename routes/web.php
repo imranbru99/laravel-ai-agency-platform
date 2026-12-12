@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\Payments\PaymentCallbackController;
+use App\Http\Controllers\Portal\ClientPortalController;
 use App\Http\Controllers\PublicSite\AssessmentController;
 use App\Http\Controllers\PublicSite\BlogController;
 use App\Http\Controllers\PublicSite\BookingController;
@@ -109,5 +111,35 @@ Route::middleware('module:ai_demos')->group(function () {
     Route::post('/ai-demos/ocr', [LiveAiDemoController::class, 'ocr'])->middleware('throttle:ai-demos')->name('demos.ocr');
 });
 
-// Phase 6 placeholder
-Route::get('/portal', fn () => redirect()->route('login'))->middleware(['auth', 'module:client_portal'])->name('portal.dashboard');
+// Client Portal (Authenticated & ownership-scoped)
+Route::prefix('portal')->name('portal.')->middleware(['auth', 'module:client_portal'])->group(function () {
+    Route::get('/', [ClientPortalController::class, 'dashboard'])->name('dashboard');
+    Route::get('/projects/{project}', [ClientPortalController::class, 'showProject'])->name('projects.show');
+    Route::post('/projects/{project}/messages', [ClientPortalController::class, 'postProjectMessage'])->name('projects.messages.store');
+    Route::post('/projects/{project}/files', [ClientPortalController::class, 'uploadProjectFile'])->name('projects.files.store');
+    Route::get('/files/{file}/download', [ClientPortalController::class, 'downloadProjectFile'])->middleware('signed')->name('files.download');
+
+    Route::get('/quotes-contracts', [ClientPortalController::class, 'quotesAndContracts'])->name('contracts');
+    Route::get('/proposals/{proposal}/pdf', [ClientPortalController::class, 'downloadProposalPdf'])->name('proposals.pdf');
+    Route::post('/contracts/{contract}/sign', [ClientPortalController::class, 'signContract'])->name('contracts.sign');
+
+    Route::middleware('module:billing')->group(function () {
+        Route::get('/invoices/{invoice}', [ClientPortalController::class, 'showInvoice'])->name('invoices.show');
+        Route::get('/invoices/{invoice}/pdf', [ClientPortalController::class, 'downloadInvoicePdf'])->name('invoices.pdf');
+        Route::post('/invoices/{invoice}/pay', [ClientPortalController::class, 'payInvoice'])->name('invoices.pay');
+    });
+
+    Route::middleware('module:support')->group(function () {
+        Route::get('/tickets', [ClientPortalController::class, 'tickets'])->name('tickets.index');
+        Route::post('/tickets', [ClientPortalController::class, 'storeTicket'])->name('tickets.store');
+        Route::get('/tickets/{ticket}', [ClientPortalController::class, 'showTicket'])->name('tickets.show');
+        Route::post('/tickets/{ticket}/reply', [ClientPortalController::class, 'replyTicket'])->name('tickets.reply');
+    });
+});
+
+// Payment Gateway Webhooks & Callbacks
+Route::post('/payments/stripe/webhook', [PaymentCallbackController::class, 'stripeWebhook'])->name('payments.stripe.webhook');
+Route::post('/payments/sslcommerz/success', [PaymentCallbackController::class, 'sslCommerzSuccess'])->name('payments.sslcommerz.success');
+Route::post('/payments/sslcommerz/fail', [PaymentCallbackController::class, 'sslCommerzFail'])->name('payments.sslcommerz.fail');
+Route::post('/payments/sslcommerz/cancel', [PaymentCallbackController::class, 'sslCommerzCancel'])->name('payments.sslcommerz.cancel');
+Route::post('/payments/sslcommerz/ipn', [PaymentCallbackController::class, 'sslCommerzIpn'])->name('payments.sslcommerz.ipn');
