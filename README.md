@@ -244,7 +244,7 @@ Every service ships seeded with bilingual EN/BN content and is 100% editable in 
 - **Private Storage + Signed URLs**: Career CVs, Quote RFP attachments, payment proofs, project deliverables, and system backups are stored on the `private` disk outside `public/` and served only via authenticated signed URLs.
 - **Form Hardening**: CSRF tokens, strict Laravel validation rules, MIME/size restrictions, honeypot spam fields, and `throttle:public-forms` on every public endpoint.
 - **HTTP Security Headers**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, and `Permissions-Policy` appended globally.
-- **Automated CI Pipeline**: [.github/workflows/ci.yml](.github/workflows/ci.yml) runs `composer validate`, `composer audit`, Vite production build, `vendor/bin/pint --test`, and the full Pest 5 test suite on every push/PR.
+- **Local Quality & Audit Suite**: Verified with `composer audit`, Vite production build, `vendor/bin/pint --test`, and the full 30-test Pest 5 suite.
 
 ---
 
