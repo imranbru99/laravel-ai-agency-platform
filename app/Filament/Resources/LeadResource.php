@@ -4,13 +4,16 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\LeadResource\Pages\ManageLeads;
 use App\Models\Lead;
+use App\Services\AI\CrmAiService;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -67,7 +70,24 @@ class LeadResource extends Resource
             ->filters([
                 SelectFilter::make('stage')->options(Lead::STAGES),
             ])
-            ->recordActions([EditAction::make(), DeleteAction::make()]);
+            ->recordActions([
+                Action::make('aiScore')
+                    ->label('AI Score')
+                    ->icon('heroicon-o-sparkles')
+                    ->action(function (Lead $record) {
+                        $scored = app(CrmAiService::class)->scoreLead($record, auth()->id());
+                        Notification::make()->title("Lead scored: {$scored->ai_score}/100")->success()->send();
+                    }),
+                Action::make('aiDraftEmail')
+                    ->label('AI Draft Email')
+                    ->icon('heroicon-o-envelope')
+                    ->action(function (Lead $record) {
+                        app(CrmAiService::class)->draftFollowUpEmail($record, auth()->id());
+                        Notification::make()->title('AI email draft created (pending human approval)')->success()->send();
+                    }),
+                EditAction::make(),
+                DeleteAction::make(),
+            ]);
     }
 
     public static function getPages(): array

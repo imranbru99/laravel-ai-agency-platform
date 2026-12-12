@@ -9,6 +9,7 @@ use App\Http\Controllers\PublicSite\CatalogController;
 use App\Http\Controllers\PublicSite\CompanyController;
 use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\IndustryController;
+use App\Http\Controllers\PublicSite\LiveAiDemoController;
 use App\Http\Controllers\PublicSite\QuoteController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
@@ -100,6 +101,13 @@ Route::middleware('module:quotes')->group(function () {
     Route::get('/request-quote/submitted/{referenceCode}', [QuoteController::class, 'submitted'])->name('quotes.submitted');
 });
 
-// Phase 5 & 6 placeholders
-Route::get('/ai-demos', fn () => redirect()->route('home'))->middleware('module:ai_demos')->name('demos.index');
+// Live AI Demos (RAG Chatbot, OCR, Text Summarizer — rate limited + spend capped)
+Route::middleware('module:ai_demos')->group(function () {
+    Route::get('/ai-demos', [LiveAiDemoController::class, 'index'])->name('demos.index');
+    Route::post('/ai-demos/chat', [LiveAiDemoController::class, 'chat'])->middleware('throttle:ai-demos')->name('demos.chat');
+    Route::post('/ai-demos/summarize', [LiveAiDemoController::class, 'summarize'])->middleware('throttle:ai-demos')->name('demos.summarize');
+    Route::post('/ai-demos/ocr', [LiveAiDemoController::class, 'ocr'])->middleware('throttle:ai-demos')->name('demos.ocr');
+});
+
+// Phase 6 placeholder
 Route::get('/portal', fn () => redirect()->route('login'))->middleware(['auth', 'module:client_portal'])->name('portal.dashboard');

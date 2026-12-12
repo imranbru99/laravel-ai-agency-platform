@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             ServiceCatalogSeeder::class,
             IndustriesAndCmsSeeder::class,
             ConsultationSlotsSeeder::class,
+            ChatbotKnowledgeSeeder::class,
         ]);
     }
 }
