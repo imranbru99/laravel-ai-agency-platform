@@ -3,6 +3,23 @@
     'description' => $service->tr('seo_description') ?: $service->tr('short_description'),
 ])
 
+@push('head')
+<script type="application/ld+json">
+{!! json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'Service',
+    'name' => $service->tr('name'),
+    'description' => $service->tr('short_description'),
+    'serviceType' => $service->category->tr('name'),
+    'provider' => [
+        '@type' => 'Organization',
+        'name' => setting_tr('brand.name', null, config('app.name')),
+        'url' => url('/'),
+    ],
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
+
 @section('content')
 <article class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-slate-400">

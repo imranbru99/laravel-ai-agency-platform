@@ -65,6 +65,17 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
+    <script type="application/ld+json">
+        {!! json_encode(array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => $brandName,
+            'url' => url('/'),
+            'email' => $contactEmail,
+            'telephone' => $contactPhone,
+            'sameAs' => array_values($socials),
+        ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
     @stack('head')
 </head>
 <body class="flex min-h-full flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100" x-data="{ mobileOpen: false, toolsOpen: false }">

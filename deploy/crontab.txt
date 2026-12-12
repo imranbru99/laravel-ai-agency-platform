@@ -1,0 +1,2 @@
+# Add via `crontab -e` for the site user (e.g., FastPanel site user)
+* * * * * cd /var/www/ai_studio/data/www/example.com && php artisan schedule:run >> /dev/null 2>&1

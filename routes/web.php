@@ -15,6 +15,7 @@ use App\Http\Controllers\PublicSite\LiveAiDemoController;
 use App\Http\Controllers\PublicSite\QuoteController;
 use App\Http\Controllers\PublicSite\SearchController;
 use App\Http\Controllers\PublicSite\ServiceController;
+use App\Http\Controllers\Seo\SeoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
@@ -136,6 +137,11 @@ Route::prefix('portal')->name('portal.')->middleware(['auth', 'module:client_por
         Route::post('/tickets/{ticket}/reply', [ClientPortalController::class, 'replyTicket'])->name('tickets.reply');
     });
 });
+
+// SEO Endpoints (Sitemap filtered by enabled modules, dynamic robots.txt & llms.txt)
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
+Route::get('/llms.txt', [SeoController::class, 'llms'])->name('seo.llms');
 
 // Payment Gateway Webhooks & Callbacks
 Route::post('/payments/stripe/webhook', [PaymentCallbackController::class, 'stripeWebhook'])->name('payments.stripe.webhook');
