@@ -464,8 +464,8 @@ flowchart TB
 ### Quick Start
 
 ```bash
-git clone <your-repository-url> ai-implementation-platform
-cd ai-implementation-platform
+git clone https://github.com/imranbru99/laravel-ai-agency-platform.git
+cd laravel-ai-agency-platform
 
 composer install
 npm install
